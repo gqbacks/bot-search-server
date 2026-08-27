@@ -4,6 +4,12 @@ from aiogram import Bot, Dispatcher, F
 from aiogram.types import Message, ReplyKeyboardMarkup, KeyboardButton, InlineKeyboardMarkup, InlineKeyboardButton, CallbackQuery
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
+from aiohttp import web
+
+async def handle(request):
+    return web.Response(text="Bot is running!")
+app = web.Application()
+app.router.add_get('/', handle)
 
 logging.basicConfig(level=logging.INFO)
 
@@ -91,6 +97,10 @@ async def process_code(message: Message, state: FSMContext):
 
 async def main():
     await bot.delete_webhook(drop_pending_updates=True)
+    runner = web.AppRunner(app)
+    await runner.setup()
+    site = web.TCPSite(runner, '0.0.0.0', 10000)
+    asyncio.create_task(site.start())
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
