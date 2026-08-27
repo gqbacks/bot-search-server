@@ -85,7 +85,7 @@ async def process_code(message: Message, state: FSMContext):
     except Exception as e:
         logging.error(f"Error: {e}")
 
-    user_response = f"🏵 Ищем подходящий для вас сервер по {chosen_game}, среднее время ожидания 5-15 минут 💭"
+    user_response = f"🏵 Ищем подходящий для вас server по {chosen_game}, среднее время ожидания 5-15 минут 💭"
     await message.answer(user_response)
     await state.clear()
 
@@ -94,4 +94,4 @@ async def main():
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
-    asyncio.run(main())`
+    asyncio.run(main())
